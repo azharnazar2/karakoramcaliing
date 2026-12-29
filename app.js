@@ -20,6 +20,165 @@ document.addEventListener('DOMContentLoaded', () => {
   const packagesGrid = document.getElementById('packagesGrid');
   const packageTabs = document.getElementById('packageTabs');
 
+  // --- Hero Slideshow Banner (30-second duration per slide) ---
+  const heroSlides = document.querySelectorAll('#heroSlideshow .hero-slide');
+  const heroDots = document.querySelectorAll('#heroDots .hero-dot');
+  if (heroSlides.length > 1) {
+    let currentSlide = 0;
+    let slideTimer = null;
+
+    function goToSlide(index) {
+      heroSlides[currentSlide].classList.remove('active');
+      if (heroDots[currentSlide]) heroDots[currentSlide].classList.remove('active');
+      currentSlide = (index + heroSlides.length) % heroSlides.length;
+      heroSlides[currentSlide].classList.add('active');
+      if (heroDots[currentSlide]) heroDots[currentSlide].classList.add('active');
+    }
+
+    function startSlideTimer() {
+      if (slideTimer) clearInterval(slideTimer);
+      slideTimer = setInterval(() => goToSlide(currentSlide + 1), 30000);
+    }
+
+    heroDots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        const idx = parseInt(dot.getAttribute('data-slide'), 10);
+        if (!isNaN(idx)) {
+          goToSlide(idx);
+          startSlideTimer();
+        }
+      });
+    });
+
+    startSlideTimer();
+  }
+
+  // --- Language Translation Switcher ---
+  const langSwitcher = document.getElementById('langSwitcher');
+  const langTrigger = document.getElementById('langTrigger');
+  const langOptions = document.querySelectorAll('.lang-option');
+  const currentLangCodeEl = document.getElementById('currentLangCode');
+
+  const LANG_LABELS = {
+    'en': 'EN',
+    'zh-CN': 'ZH',
+    'id': 'ID',
+    'es': 'ES',
+    'pt': 'PT',
+    'ja': 'JA'
+  };
+
+  function setActiveLangUI(lang) {
+    if (currentLangCodeEl) currentLangCodeEl.textContent = LANG_LABELS[lang] || 'EN';
+    langOptions.forEach(opt => {
+      opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
+    });
+  }
+
+  function applyGoogleTranslation(lang) {
+    try { localStorage.setItem('kc_preferred_lang', lang); } catch (e) {}
+
+    if (lang === 'en') {
+      // Clear googtrans cookie and reload cleanly back to original English
+      document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+      document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${window.location.hostname};`;
+      if (document.documentElement.classList.contains('translated-ltr') ||
+          document.documentElement.classList.contains('translated-rtl') ||
+          document.querySelector('.goog-te-combo')) {
+        window.location.reload();
+      }
+      return;
+    }
+
+    // Persist choice via googtrans cookie
+    document.cookie = `googtrans=/en/${lang}; path=/`;
+
+    const selectEl = document.querySelector('.goog-te-combo');
+    if (selectEl) {
+      selectEl.value = lang;
+      selectEl.dispatchEvent(new Event('change'));
+    } else {
+      // Load Google Translate widget if not yet initialized
+      loadGoogleTranslateScript(lang);
+    }
+  }
+
+  function loadGoogleTranslateScript(pendingLang) {
+    if (window.googleTranslateElementInit) return;
+    window.googleTranslateElementInit = function () {
+      if (window.google && window.google.translate) {
+        new window.google.translate.TranslateElement({
+          pageLanguage: 'en',
+          includedLanguages: 'en,zh-CN,id,es,pt,ja',
+          autoDisplay: false
+        }, 'google_translate_element');
+
+        if (pendingLang && pendingLang !== 'en') {
+          setTimeout(() => {
+            const combo = document.querySelector('.goog-te-combo');
+            if (combo) {
+              combo.value = pendingLang;
+              combo.dispatchEvent(new Event('change'));
+            }
+          }, 500);
+        }
+      }
+    };
+    const gtScript = document.createElement('script');
+    gtScript.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    gtScript.async = true;
+    document.body.appendChild(gtScript);
+  }
+
+  if (langSwitcher && langTrigger) {
+    // Restore saved language if any
+    let savedLang = 'en';
+    try { savedLang = localStorage.getItem('kc_preferred_lang') || 'en'; } catch (e) {}
+    if (savedLang && savedLang !== 'en') {
+      setActiveLangUI(savedLang);
+      loadGoogleTranslateScript(savedLang);
+    }
+
+    langTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = langSwitcher.classList.toggle('open');
+      langTrigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!langSwitcher.contains(e.target)) {
+        langSwitcher.classList.remove('open');
+        langTrigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    langOptions.forEach(opt => {
+      opt.addEventListener('click', () => {
+        const lang = opt.getAttribute('data-lang') || 'en';
+        setActiveLangUI(lang);
+        langSwitcher.classList.remove('open');
+        langTrigger.setAttribute('aria-expanded', 'false');
+        applyGoogleTranslation(lang);
+      });
+    });
+  }
+
+  // --- Package Detail Page Tabs ---
+  const detailTabBtns = document.querySelectorAll('.detail-tab-btn');
+  const detailTabPanels = document.querySelectorAll('.detail-tab-panel');
+  if (detailTabBtns.length && detailTabPanels.length) {
+    detailTabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        detailTabBtns.forEach(b => b.classList.remove('active'));
+        detailTabPanels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        const activePanel = document.getElementById(target);
+        if (activePanel) activePanel.classList.add('active');
+      });
+    });
+  }
+
   // --- Sticky Header Scroll Effect ---
   window.addEventListener('scroll', () => {
     if (window.scrollY > 40) {
@@ -192,7 +351,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
           </div>
           <div class="package-card-price">
-            From <span>$${pkg.priceUSD}</span> / Approx ₨${pkg.pricePKR.toLocaleString()}
+            <span>${pkg.priceLabel || 'Price on Request'}</span>${pkg.wtCode ? ` • <small>${pkg.wtCode}</small>` : ''}
           </div>
           <div class="card-actions">
             <a href="${pkg.url}" class="btn btn-outline">View Details</a>
@@ -257,10 +416,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Match destination to packages
       let matchedTrip = "Custom Expedition";
-      if (destination === 'Skardu') matchedTrip = 'K2 Base Camp Trek & Gondogoro La';
-      if (destination === 'Fairy Meadows') matchedTrip = 'Nanga Parbat Base Camp';
-      if (destination === 'Karakoram') matchedTrip = 'Five 8000m Base Camps Trek';
-      if (destination === 'Hunza') matchedTrip = 'Spantik Expedition';
+      if (destination === 'Skardu') matchedTrip = 'K2 Basecamp and Gondogoro La';
+      if (destination === 'Fairy Meadows') matchedTrip = 'Nanga Parbat Diamer Face to Fairy Meadows Trek';
+      if (destination === 'Nanga Parbat') matchedTrip = 'Around Nanga Parbat Trek';
+      if (destination === 'Karakoram') matchedTrip = 'Karakoram Expedition';
+      if (destination === 'Hunza') matchedTrip = 'Rakaposhi and Diran Base Camp Trek (Hunza)';
       
       scrollToInquiryForm(matchedTrip, travelMonth, groupSize);
       showToast(`Filters applied: ${destination} (${tripType})`, 'success');
