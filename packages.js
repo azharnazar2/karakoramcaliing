@@ -1,7 +1,7 @@
 // Karakoram Calling Treks — Active Services & Itinerary Catalog (20 Packages)
 // Synced with https://www.karakoramcalling.com/
 // Categories: Treks (9), Tours (5), Expeditions (4), Rock Climbing (2)
-// Pricing: Price on Request across all packages; Summer 2026 expeditions 10% discount.
+// Pricing: Price on Request across all packages; Summer 2027 expeditions 10% discount.
 
 window.KARAKORAM_PACKAGES = [
   // ==========================================
@@ -23,8 +23,9 @@ window.KARAKORAM_PACKAGES = [
     priceLabel: "Price on Request",
     groupDiscount: true,
     url: "/treks/around-nanga-parbat-trek/",
-    image: "/images/nanga_parbat.png",
+    image: "/images/web old/Around Nanga Parbat Trek/Nanga_Parbat_11.jpg",
     fallbackImage: "/images/nanga_parbat.png",
+    gallery: ["/images/web old/Around Nanga Parbat Trek/Nanga_Parbat_11.jpg", "/images/web old/Around Nanga Parbat Trek/Nanga_Parbat_12.jpg", "/images/web old/Around Nanga Parbat Trek/Nanga_Parbat_13.jpg", "/images/web old/Around Nanga Parbat Trek/Nanga_Parbat_14.jpg", "/images/web old/Around Nanga Parbat Trek/Nanga_Parbat_15.jpg", "/images/web old/Around Nanga Parbat Trek/Nanga_Parbat_16.jpg"],
     shortIntro: "A full 25-day Himalayan circuit (#WT-CODE 1836) around Nanga Parbat (8,126m), visiting the Rupal, Diamer, and Raikot faces and crossing technical Mazeno Pass.",
     emotionalHook: "Circumnavigate the ninth-highest mountain on Earth across all three of its iconic faces and Mazeno Pass.",
     locationSummary: {
@@ -76,7 +77,7 @@ window.KARAKORAM_PACKAGES = [
       "Full 25-day circuit (#WT-CODE 1836) covering Rupal, Diamer, and Raikot faces",
       "Cross technical Mazeno Pass with fixed-rope support",
       "Visit Herrligkoffer Base Camp, Diamer Base Camp, and Fairy Meadows",
-      "Summer 2026 booking open — 10% discount on early inquiries"
+      "Summer 2027 booking open — 10% discount on early inquiries"
     ],
     whoThisIsFor: [
       "Experienced trekkers seeking a classic 25-day Himalayan circuit",
@@ -127,8 +128,9 @@ window.KARAKORAM_PACKAGES = [
     priceLabel: "Price on Request",
     groupDiscount: true,
     url: "/treks/k2-basecamp-and-concordia/",
-    image: "/images/k2_base_camp.png",
+    image: "/images/web old/K2 Basecamp and Concordia/eeee81a3-4275-4401-8a8f-21344db46f41.jpg",
     fallbackImage: "/images/k2_base_camp.png",
+    gallery: ["/images/web old/K2 Basecamp and Concordia/eeee81a3-4275-4401-8a8f-21344db46f41.jpg", "/images/web old/K2 Basecamp and Concordia/098e3c2b-ab88-4bc0-9647-e134ce10c706.jpg", "/images/web old/K2 Basecamp and Concordia/379991b8-5791-4bec-bdc2-85bb03cc854b.jpg", "/images/web old/K2 Basecamp and Concordia/40a2ee60-91b8-4a12-bf3a-a986c05ab1ba.jpg", "/images/web old/K2 Basecamp and Concordia/52012b1b-c58c-483f-a3b8-1cd5ed75c96d.jpg", "/images/web old/K2 Basecamp and Concordia/59fa7e8f-6535-445b-9d70-93de8ac85ca7.jpg", "/images/web old/K2 Basecamp and Concordia/5a339796-9700-46a3-812c-a4df309e8d1e.jpg", "/images/web old/K2 Basecamp and Concordia/5d2ad32c-aa55-48c0-82df-253134480bdf.jpg", "/images/web old/K2 Basecamp and Concordia/625f1ad1-d202-4905-9e6b-3dd015118d53.jpg", "/images/web old/K2 Basecamp and Concordia/62d9fe04-5c51-473c-a21d-6730b422897b.jpg", "/images/web old/K2 Basecamp and Concordia/661ed7fc-b0b3-4b44-954a-3d5eeae54707.jpg", "/images/web old/K2 Basecamp and Concordia/8062eeca-917d-4b6e-9ace-3fa78442f0f8.jpg", "/images/web old/K2 Basecamp and Concordia/88d076b5-167a-4a68-bd4e-b7c73772d44f.jpg", "/images/web old/K2 Basecamp and Concordia/8c2ebaa7-14cf-40b3-a88a-0520a30cef9d.jpg", "/images/web old/K2 Basecamp and Concordia/9d9dd32f-91e4-49f8-be7e-bd7e859bf339.jpg", "/images/web old/K2 Basecamp and Concordia/ad5925dd-4ca3-4fbe-9535-7f930e3f444e.jpg", "/images/web old/K2 Basecamp and Concordia/b1fe09b5-c8b7-4666-a0e9-4975ea7c9c7b.jpg", "/images/web old/K2 Basecamp and Concordia/bf43b795-fca8-455d-846f-12c5602b76a7.jpg", "/images/web old/K2 Basecamp and Concordia/c5f889a1-342f-4d52-b1d0-413209e6ea96.jpg", "/images/web old/K2 Basecamp and Concordia/d6438c4f-956d-4581-beb6-6b0553b65b84.jpg", "/images/web old/K2 Basecamp and Concordia/da845050-6c05-443d-abf7-0776a574db86.jpg", "/images/web old/K2 Basecamp and Concordia/e591137e-fa80-4856-a0f0-a375f34ae2c3.jpg", "/images/web old/K2 Basecamp and Concordia/ea274358-5c72-497b-9116-31a04234c075.jpg", "/images/web old/K2 Basecamp and Concordia/ed7b4b9a-a54c-49d6-a6f7-68567d535e6f.jpg", "/images/web old/K2 Basecamp and Concordia/eeff99e2-06ca-4c8c-a827-f7b71c99ea2e.jpg", "/images/web old/K2 Basecamp and Concordia/Trip-K2-1-1.jpg", "/images/web old/K2 Basecamp and Concordia/Trip-K2-1-2.jpg", "/images/web old/K2 Basecamp and Concordia/Trip-K2-1-3.jpg", "/images/web old/K2 Basecamp and Concordia/Trip-K2-1-4.jpg", "/images/web old/K2 Basecamp and Concordia/Trip-K2-1-5.jpg", "/images/web old/K2 Basecamp and Concordia/Trip-K2-1-6.jpg", "/images/web old/K2 Basecamp and Concordia/Trip-K2-1.jpg"],
     shortIntro: "A 20-day trek (#WT-CODE 738) along the Baltoro Glacier to Concordia (4,600m) and K2 Base Camp (5,150m), returning down the same glacial corridor.",
     emotionalHook: "Stand in the Throne Room of the Mountain Gods at Concordia and reach K2 Base Camp without crossing Gondogoro La.",
     locationSummary: {
@@ -226,8 +228,9 @@ window.KARAKORAM_PACKAGES = [
     priceLabel: "Price on Request",
     groupDiscount: true,
     url: "/treks/k2-base-camp-gondogoro-la/",
-    image: "/images/k2_base_camp.png",
+    image: "/images/web old/K2 Basecamp and Gondogoro La/gondogoro_P1.jpg",
     fallbackImage: "/images/k2_base_camp.png",
+    gallery: ["/images/web old/K2 Basecamp and Gondogoro La/gondogoro_P1.jpg", "/images/web old/K2 Basecamp and Gondogoro La/Trip-K2-2.jpg", "/images/web old/K2 Basecamp and Gondogoro La/Trip-K2-2-6.jpg", "/images/web old/K2 Basecamp and Gondogoro La/Trip-K2-2-5.jpg", "/images/web old/K2 Basecamp and Gondogoro La/Trip-K2-2-4.jpg", "/images/web old/K2 Basecamp and Gondogoro La/Trip-K2-2-3.jpg", "/images/web old/K2 Basecamp and Gondogoro La/Trip-K2-2-2.jpg", "/images/web old/K2 Basecamp and Gondogoro La/Trip-K2-2-1.jpg", "/images/web old/K2 Basecamp and Gondogoro La/05-2.jpg", "/images/web old/K2 Basecamp and Gondogoro La/gondogoro_P2.jpg", "/images/web old/K2 Basecamp and Gondogoro La/gondogoro_P3.jpg", "/images/web old/K2 Basecamp and Gondogoro La/gondogoro_P4.jpg", "/images/web old/K2 Basecamp and Gondogoro La/gondogoro_P5.jpg", "/images/web old/K2 Basecamp and Gondogoro La/gondogoro_P6.jpg"],
     shortIntro: "A 20-day circuit (#WT-CODE 740) up the Baltoro Glacier to Concordia and K2 Base Camp (5,150m), exiting over Gondogoro La (5,560m) into Hushe Valley.",
     emotionalHook: "A legendary 20-day Karakoram traverse combining the Baltoro Glacier with the 5,560m Gondogoro La crossing.",
     locationSummary: {
@@ -325,8 +328,9 @@ window.KARAKORAM_PACKAGES = [
     priceLabel: "Price on Request",
     groupDiscount: true,
     url: "/treks/charakusa-valley-k6-k7-base-camp/",
-    image: "/images/spantik.png",
+    image: "/images/web old/K6-K7 Basecamp Trek/K6K7_1.jpg",
     fallbackImage: "/images/spantik.png",
+    gallery: ["/images/web old/K6-K7 Basecamp Trek/K6K7_1.jpg", "/images/web old/K6-K7 Basecamp Trek/k6k7_2.jpg", "/images/web old/K6-K7 Basecamp Trek/k6k7_3.jpg", "/images/web old/K6-K7 Basecamp Trek/k6k7_4.jpg", "/images/web old/K6-K7 Basecamp Trek/K6K7_5.jpg"],
     shortIntro: "Starts at Hushe village (#WT-CODE 1468) following the Charakusa River and Tsarak Tsa Glacier toward K7 (6,934m), Link Sar (7,041m), and K6 (7,281m).",
     emotionalHook: "A 15-day alpine trek into the Charakusa Valley climbers' paradise beneath the towering faces of K6 and K7.",
     locationSummary: {
@@ -419,8 +423,9 @@ window.KARAKORAM_PACKAGES = [
     priceLabel: "Price on Request",
     groupDiscount: true,
     url: "/treks/masherbrum-base-camp-trek/",
-    image: "/images/nanga_parbat.png",
+    image: "/images/web old/Masherbrum Basecamp Trek/Main-4.jpg",
     fallbackImage: "/images/nanga_parbat.png",
+    gallery: ["/images/web old/Masherbrum Basecamp Trek/Main-4.jpg", "/images/web old/Masherbrum Basecamp Trek/C6D_75834_H800.jpg", "/images/web old/Masherbrum Basecamp Trek/C6D_75722_H800.jpg", "/images/web old/Masherbrum Basecamp Trek/C6D_75576_H800.jpg", "/images/web old/Masherbrum Basecamp Trek/C6D_75481_H800.jpg", "/images/web old/Masherbrum Basecamp Trek/C6D_75321_H800.jpg"],
     shortIntro: "Trek from Hushe (#WT-CODE 1463) through Farbesang and Burmabarmma to the base camp of Mashabrum (K1, 7,821m). Best season: May to end of October.",
     emotionalHook: "A 14-day journey toward one of the most dramatic base camp landscapes in eastern Baltistan.",
     locationSummary: {
@@ -512,8 +517,9 @@ window.KARAKORAM_PACKAGES = [
     priceLabel: "Price on Request",
     groupDiscount: true,
     url: "/treks/nanga-parbat-diamer-face-fairy-meadows/",
-    image: "/images/nanga_parbat.png",
+    image: "/images/web old/Nanga Parbat Diamer Face to Fairy Meadows Trek/Nanga_Parbat_11.jpg",
     fallbackImage: "/images/nanga_parbat.png",
+    gallery: ["/images/web old/Nanga Parbat Diamer Face to Fairy Meadows Trek/Nanga_Parbat_11.jpg", "/images/web old/Nanga Parbat Diamer Face to Fairy Meadows Trek/Nanga_Parbat_16.jpg", "/images/web old/Nanga Parbat Diamer Face to Fairy Meadows Trek/Nanga_Parbat_15.jpg", "/images/web old/Nanga Parbat Diamer Face to Fairy Meadows Trek/Nanga_Parbat_14.jpg", "/images/web old/Nanga Parbat Diamer Face to Fairy Meadows Trek/Nanga_Parbat_13.jpg", "/images/web old/Nanga Parbat Diamer Face to Fairy Meadows Trek/Nanga_Parbat_12.jpg"],
     shortIntro: "A 14-day trek (#WT-CODE 1835) connecting Nanga Parbat's Diamer Face Base Camp across Jalipur High Camp to Beyal and Fairy Meadows (3,300m).",
     emotionalHook: "Experience both the Diamer and Raikot faces of Nanga Parbat (8,126m) in one 14-day Himalayan traverse.",
     locationSummary: {
@@ -554,7 +560,7 @@ window.KARAKORAM_PACKAGES = [
       "14-day itinerary (#WT-CODE 1835) across Diamer & Raikot faces of Nanga Parbat (8,126m)",
       "Explore Diamer Base Camp, Jalipur High Camp, Beyal, and Fairy Meadows (3,300m)",
       "Local mountain guides and full camp logistics",
-      "Summer 2026 booking open with 10% early discount"
+      "Summer 2027 booking open with 10% early discount"
     ],
     whoThisIsFor: [
       "Trekkers seeking iconic Nanga Parbat scenery",
@@ -603,8 +609,9 @@ window.KARAKORAM_PACKAGES = [
     priceLabel: "Price on Request",
     groupDiscount: true,
     url: "/treks/nangma-valley-trek/",
-    image: "/images/rakaposhi.png",
+    image: "/images/web old/Nangma Valley Trek/0c5037a4-1d3c-4945-a8e5-b1aeaea3f524.jpg",
     fallbackImage: "/images/rakaposhi.png",
+    gallery: ["/images/web old/Nangma Valley Trek/0c5037a4-1d3c-4945-a8e5-b1aeaea3f524.jpg", "/images/web old/Nangma Valley Trek/0cd0238b-c449-464b-b572-dbe325c8b66d.jpg", "/images/web old/Nangma Valley Trek/1efc6ddc-6a15-4c7a-af27-9d2036c520ca.jpg", "/images/web old/Nangma Valley Trek/49ed7918-3bdd-474e-a22a-caca45ce570f.jpg", "/images/web old/Nangma Valley Trek/7282e883-7c0c-46c7-b61b-61d73482cc45.jpg", "/images/web old/Nangma Valley Trek/9560ac1a-c825-4649-a1b6-8c66fc9a7986.jpg", "/images/web old/Nangma Valley Trek/9df70fc3-774e-4ea0-a7f5-77a7cce13385.jpg", "/images/web old/Nangma Valley Trek/a83a0218-5008-4fce-a8f1-397c5d1c77bb.jpg", "/images/web old/Nangma Valley Trek/b44b241c-e7d0-41f6-8204-07c97af93fa6.jpg", "/images/web old/Nangma Valley Trek/b5af41af-587b-41c7-8027-396a7b57e4f8.jpg", "/images/web old/Nangma Valley Trek/bb0d0379-26be-4120-887e-451e71a568ab.jpg", "/images/web old/Nangma Valley Trek/c1cdd589-324a-46be-93bc-abf0dbe1c50e.jpg", "/images/web old/Nangma Valley Trek/c8b7c8cb-4b7e-4ce6-ac6d-596e02ad462e.jpg", "/images/web old/Nangma Valley Trek/ce0db71c-1fe2-4b35-a6cb-6bfb8772a49a.jpg", "/images/web old/Nangma Valley Trek/ed2ce240-e792-413c-802c-0d1b1796d14e.jpg", "/images/web old/Nangma Valley Trek/nangma_valley_01.jpg", "/images/web old/Nangma Valley Trek/nangma_valley_02.jpg", "/images/web old/Nangma Valley Trek/nangma_valley_03.jpg", "/images/web old/Nangma Valley Trek/nangma_valley_04.jpg", "/images/web old/Nangma Valley Trek/nangma_valley_05.jpg", "/images/web old/Nangma Valley Trek/nangma_valley_06.jpg", "/images/web old/Nangma Valley Trek/nangma_valley_07.jpg"],
     shortIntro: "Hailed as the 'Yosemite of Pakistan', this 10-day walking holiday (#WT-CODE 1904) leads from Khaplu and Kanday to Amin Brakk Base Camp (4,500m).",
     emotionalHook: "A 10-day Karakoram valley trek beneath massive granite spires, alpine pastures, and welcoming Balti villages.",
     locationSummary: {
@@ -690,8 +697,9 @@ window.KARAKORAM_PACKAGES = [
     priceLabel: "Price on Request",
     groupDiscount: true,
     url: "/treks/rakaposhi-diran-base-camp-trek/",
-    image: "/images/rakaposhi.png",
+    image: "/images/web old/Rakaposhi and Diran Base Camp Trek/Rakaposhi_01.jpg",
     fallbackImage: "/images/rakaposhi.png",
+    gallery: ["/images/web old/Rakaposhi and Diran Base Camp Trek/Rakaposhi_01.jpg", "/images/web old/Rakaposhi and Diran Base Camp Trek/Rakaposhi_02.jpg"],
     shortIntro: "A 13-day trek (#WT-CODE 1891) in Hunza & Nagar visiting Ultar Meadow, Tagaphari Rakaposhi BC (3,300m), Diran BC (3,700m), and Katchelly Lake (4,000m).",
     emotionalHook: "Rated one of the easiest and most scenic Karakoram treks—suitable for all ages with sweeping 7,000m views.",
     locationSummary: {
@@ -780,8 +788,9 @@ window.KARAKORAM_PACKAGES = [
     priceLabel: "Price on Request",
     groupDiscount: true,
     url: "/treks/snow-lake-trek/",
-    image: "/images/gondogoro_la.png",
+    image: "/images/web old/Snow Lake and Hisper La Trek/main.jpg",
     fallbackImage: "/images/gondogoro_la.png",
+    gallery: ["/images/web old/Snow Lake and Hisper La Trek/main.jpg", "/images/web old/Snow Lake and Hisper La Trek/05.jpg", "/images/web old/Snow Lake and Hisper La Trek/04.jpg", "/images/web old/Snow Lake and Hisper La Trek/03.jpg", "/images/web old/Snow Lake and Hisper La Trek/02.jpg", "/images/web old/Snow Lake and Hisper La Trek/01.jpg"],
     shortIntro: "A 21-day expedition-style glacier traverse (#WT-CODE 743) across the 16km Snow Lake basin and Hispar La (5,151m), linking Askole to Hunza.",
     emotionalHook: "A remote 21-day wilderness traverse across Earth's longest glacial highway outside the polar regions.",
     locationSummary: {
@@ -883,8 +892,9 @@ window.KARAKORAM_PACKAGES = [
     priceLabel: "Price on Request",
     groupDiscount: true,
     url: "/treks/central-karakoram-tour/",
-    image: "/images/hero_background.png",
+    image: "/images/web old/Central Karakoram Tour/Baltistan1.jpg",
     fallbackImage: "/images/hero_background.png",
+    gallery: ["/images/web old/Central Karakoram Tour/Baltistan1.jpg", "/images/web old/Central Karakoram Tour/Baltistan2.jpg", "/images/web old/Central Karakoram Tour/Baltistan3.jpg"],
     shortIntro: "An 11-day overland tour (#WT-CODE 749) along the Karakoram Highway & Indus River covering Chilas, Skardu, Khaplu, Hunza (Karimabad), Khunjerab Pass, and Gilgit.",
     emotionalHook: "A complete 11-day Northern Pakistan road circuit linking Baltistan and Hunza without multi-day trekking.",
     locationSummary: {
@@ -922,7 +932,7 @@ window.KARAKORAM_PACKAGES = [
       "11-day circuit (#WT-CODE 749) covering Skardu, Khaplu, Karimabad (Hunza), and Khunjerab Pass",
       "Views of Nanga Parbat (8,125m) and Rakaposhi (7,788m)",
       "Comfortable 4x4/coaster transport and vetted local hotels",
-      "Summer 2026 booking open — 10% discount on early inquiries"
+      "Summer 2027 booking open — 10% discount on early inquiries"
     ],
     whoThisIsFor: [
       "Travelers seeking mountain views without strenuous trekking",
@@ -971,8 +981,9 @@ window.KARAKORAM_PACKAGES = [
     priceLabel: "Price on Request",
     groupDiscount: true,
     url: "/treks/deosai-plateau-adventure-tour/",
-    image: "/images/safety_expedition.png",
+    image: "/images/web old/Deosai Plateau Adventure Tour/Deosai2-1.jpg",
     fallbackImage: "/images/safety_expedition.png",
+    gallery: ["/images/web old/Deosai Plateau Adventure Tour/Deosai2-1.jpg", "/images/web old/Deosai Plateau Adventure Tour/Deosai1-1.jpg"],
     shortIntro: "A 9-day overland loop (#WT-CODE 745) via Naran, Lake Saif-ul-Maluk, Babusar Pass, and Rama across the 70km Deosai Plateau to Shigar, Kachura Lake, and Khaplu.",
     emotionalHook: "An adventure-focused 9-day loop linking Kaghan Valley, Babusar Pass, Deosai National Park, and Baltistan.",
     locationSummary: {
@@ -1057,8 +1068,9 @@ window.KARAKORAM_PACKAGES = [
     priceLabel: "Price on Request",
     groupDiscount: true,
     url: "/treks/deosai-plateau-tour/",
-    image: "/images/gondogoro_la.png",
+    image: "/images/web old/Deosai Plateau Tour/Deosai1.jpg",
     fallbackImage: "/images/gondogoro_la.png",
+    gallery: ["/images/web old/Deosai Plateau Tour/Deosai1.jpg", "/images/web old/Deosai Plateau Tour/Deosai2.jpg"],
     shortIntro: "A 7-day fly-in Skardu tour (#WT-CODE 747) combining Shigar and Khaplu with 2 unforgettable camping nights on the Deosai Plateau.",
     emotionalHook: "Experience the serene beauty of Deosai's wildflower plains and starry skies in a compact 7-day itinerary.",
     locationSummary: {
@@ -1139,8 +1151,9 @@ window.KARAKORAM_PACKAGES = [
     priceLabel: "Price on Request",
     groupDiscount: true,
     url: "/treks/northern-pakistan-jeep-safari-tour/",
-    image: "/images/rakaposhi.png",
+    image: "/images/web old/Northern Pakistan Jeep Safari Tour/jeep_safari_01.jpg",
     fallbackImage: "/images/rakaposhi.png",
+    gallery: ["/images/web old/Northern Pakistan Jeep Safari Tour/jeep_safari_01.jpg", "/images/web old/Northern Pakistan Jeep Safari Tour/jeep_safari_02.jpg", "/images/web old/Northern Pakistan Jeep Safari Tour/jeep_safari_03.jpg", "/images/web old/Northern Pakistan Jeep Safari Tour/jeep_safari_04.jpg"],
     shortIntro: "A custom-designed 4x4 off-road safari (#WT-CODE 1893) covering Hunza, Skardu, Gilgit, Chitral, Kalash Valley, and Swat.",
     emotionalHook: "Custom-built around your interests and trip duration across all of Northern Pakistan's iconic valleys.",
     locationSummary: {
@@ -1208,8 +1221,9 @@ window.KARAKORAM_PACKAGES = [
     priceLabel: "Price on Request",
     groupDiscount: true,
     url: "/treks/skardu-valley-tour/",
-    image: "/images/k2_base_camp.png",
+    image: "/images/web old/Skardu Valley Tour/Skardu1.jpg",
     fallbackImage: "/images/k2_base_camp.png",
+    gallery: ["/images/web old/Skardu Valley Tour/Skardu1.jpg", "/images/web old/Skardu Valley Tour/Skardu2.jpg", "/images/web old/Skardu Valley Tour/Skardu3.jpg", "/images/web old/Skardu Valley Tour/Skardu5.jpg"],
     shortIntro: "A 10-day Baltistan cultural & scenic tour (#WT-CODE 1472) exploring Skardu (2,438m), Kharpucho Fort, Sadpara Lake, Shangrila Resort, Khaplu Fort, Shigar Fort, and Deosai.",
     emotionalHook: "Discover 'Little Tibet' (Tibet-e-Khurd) across all five valleys of Baltistan—best season April to October.",
     locationSummary: {
@@ -1298,8 +1312,9 @@ window.KARAKORAM_PACKAGES = [
     priceLabel: "Price on Request",
     groupDiscount: true,
     url: "/treks/karakoram-expedition/",
-    image: "/images/k2_base_camp.png",
+    image: "/images/web old/Karakoram Expedition/KK_01.jpg",
     fallbackImage: "/images/k2_base_camp.png",
+    gallery: ["/images/web old/Karakoram Expedition/KK_01.jpg", "/images/web old/Karakoram Expedition/KK_02.jpg", "/images/web old/Karakoram Expedition/KK_03.jpg"],
     shortIntro: "Custom 7,000m+ and 8,000m+ mountaineering expeditions in Pakistan (#WT-CODE 1819), featuring K2 (59 Days), Broad Peak (46 Days), and Gasherbrum I/II (42 Days).",
     emotionalHook: "Full-scale 8,000m expedition logistics from Islamabad and Skardu to Concordia and high-altitude Base Camps.",
     locationSummary: {
@@ -1318,7 +1333,7 @@ window.KARAKORAM_PACKAGES = [
       "K2 Expedition (59 Days) — return via Gondogoro Pass (5,560m) & Hushe",
       "Broad Peak Expedition (46 Days) — classic Baltoro approach & return",
       "Gasherbrum I / II Expedition (42 Days) — Concordia & Baltoro logistics",
-      "Summer 2026 expeditions open — 10% discount on early bookings"
+      "Summer 2027 expeditions open — 10% discount on early bookings"
     ],
     whoThisIsFor: [
       "Experienced high-altitude mountaineers targeting 8,000m peaks",
@@ -1435,8 +1450,9 @@ window.KARAKORAM_PACKAGES = [
     priceLabel: "Price on Request",
     groupDiscount: true,
     url: "/treks/khosar-gang-expedition/",
-    image: "/images/khosar_gang.png",
+    image: "/images/web old/Khosar Gang Expedition/Khosar_Gang.jpg",
     fallbackImage: "/images/khosar_gang.png",
+    gallery: ["/images/web old/Khosar Gang Expedition/Khosar_Gang.jpg"],
     shortIntro: "Climb Khosar Gang (6,050m, 'Ice Pumpkin' in Balti) in the Shigar Valley (#WT-CODE 1871) — featuring a 1+ hr drive from Skardu, Camp I (4,800m), Camp II (5,200m), and a 5-day summit window.",
     emotionalHook: "An accessible 6,050m trekking peak in Shigar Valley with an 80–120m fixed-rope section and sweeping Baltistan views.",
     locationSummary: {
@@ -1455,7 +1471,7 @@ window.KARAKORAM_PACKAGES = [
       "Classic 6,050m trekking peak ('Ice Pumpkin') near Shigar Valley (#WT-CODE 1871)",
       "Camp I at 4,800m, Camp II at 5,200m, and 80–120m fixed-rope summit section",
       "5 days allocated for the climb after 1–3 days acclimatization in Sadpara",
-      "Summer 2026 expeditions open — 10% discount on early bookings"
+      "Summer 2027 expeditions open — 10% discount on early bookings"
     ],
     whoThisIsFor: [
       "Climbers seeking an achievable 6,000m Karakoram summit",
@@ -1504,8 +1520,9 @@ window.KARAKORAM_PACKAGES = [
     priceLabel: "Price on Request",
     groupDiscount: true,
     url: "/treks/nanga-parbat-expedition/",
-    image: "/images/nanga_parbat.png",
+    image: "/images/web old/Nanga Parbat Expedition/Nanga_Parbat_01.jpg",
     fallbackImage: "/images/nanga_parbat.png",
+    gallery: ["/images/web old/Nanga Parbat Expedition/Nanga_Parbat_01.jpg", "/images/web old/Nanga Parbat Expedition/Nanga_Parbat_02.jpg", "/images/web old/Nanga Parbat Expedition/Nanga_Parbat_03.jpg"],
     shortIntro: "A 50-day mountaineering expedition (#WT-CODE 1807) to Nanga Parbat (8,126m) via the Diamer Face, with Base Camp at 4,100m and full Alpine Club of Pakistan coordination.",
     emotionalHook: "Full 50-day expedition support for serious high-altitude mountaineers targeting the ninth-highest peak on Earth.",
     locationSummary: {
@@ -1542,7 +1559,7 @@ window.KARAKORAM_PACKAGES = [
       "Full 50-day Diamer Face itinerary (#WT-CODE 1807) to Nanga Parbat (8,126m)",
       "Includes Alpine Club of Pakistan welcome/farewell, royalty & CKNP environmental fees",
       "Individual DV-4 tent & mattress at BC, kitchen/mess/shower tents, and 50kg porterage",
-      "Summer 2026 expeditions open — 10% discount on early bookings"
+      "Summer 2027 expeditions open — 10% discount on early bookings"
     ],
     whoThisIsFor: [
       "Experienced 8,000m high-altitude mountaineers",
@@ -1593,8 +1610,9 @@ window.KARAKORAM_PACKAGES = [
     priceLabel: "Price on Request",
     groupDiscount: true,
     url: "/treks/spantik-expedition/",
-    image: "/images/spantik.png",
+    image: "/images/web old/Spantik Expedition/a2baf117-bbc8-41c7-a221-c48b5a616440.jpg",
     fallbackImage: "/images/spantik.png",
+    gallery: ["/images/web old/Spantik Expedition/a2baf117-bbc8-41c7-a221-c48b5a616440.jpg", "/images/web old/Spantik Expedition/5034251e-8b08-4144-adcf-f3595a5bee2b.jpg", "/images/web old/Spantik Expedition/d64a7417-2d68-4403-938b-0ccb1b78f694.jpg", "/images/web old/Spantik Expedition/Spantik_01.jpg", "/images/web old/Spantik Expedition/Spantik_02.jpg", "/images/web old/Spantik Expedition/Spantik_03.jpg", "/images/web old/Spantik Expedition/Spantik_04.jpg", "/images/web old/Spantik Expedition/Spantik_05.jpg"],
     shortIntro: "A full 40-day expedition (#WT-CODE 1812) to Spantik (7,027m / Golden Peak) via Arandu and Chogo Lungma Glacier.",
     emotionalHook: "A 40-day expedition-style climb of Spantik's South East Ridge with full Base Camp support and Ministry of Tourism coordination.",
     locationSummary: {
@@ -1691,8 +1709,9 @@ window.KARAKORAM_PACKAGES = [
     priceLabel: "Price on Request",
     groupDiscount: true,
     url: "/treks/charakusa-valley-rock-climbing/",
-    image: "/images/spantik.png",
+    image: "/images/web old/Charakusa Valley Rock Climbing/K6K7_1-1.jpg",
     fallbackImage: "/images/spantik.png",
+    gallery: ["/images/web old/Charakusa Valley Rock Climbing/K6K7_1-1.jpg", "/images/web old/Charakusa Valley Rock Climbing/k6k7_2-1.jpg", "/images/web old/Charakusa Valley Rock Climbing/k6k7_3-1.jpg", "/images/web old/Charakusa Valley Rock Climbing/k6k7_4-1.jpg", "/images/web old/Charakusa Valley Rock Climbing/K6K7_5-1.jpg"],
     shortIntro: "A 31-day alpine granite climbing expedition (#WT-CODE 1487) northeast of Hushe along the Tsarak Tsa Glacier, surrounded by Fati Peak, Neza Peak, Farhat Peak, K7 (6,934m), Link Sar (7,041m), and K6 (7,281m).",
     emotionalHook: "18 full climbing days at 4,600m Base Camp in one of the Karakoram's premier granite spire valleys.",
     locationSummary: {
@@ -1733,7 +1752,7 @@ window.KARAKORAM_PACKAGES = [
       "31-day rock climbing itinerary (#WT-CODE 1487) with 18 days at Base Camp (4,600m)",
       "Access to Fati Peak, Neza Peak, Farhat Peak, K7 (6,934m), Link Sar (7,041m), and K6 (7,281m)",
       "Base camp setup, kitchen/mess tents, and porter logistics from Hushe",
-      "Summer 2026 booking open — 10% discount on early inquiries"
+      "Summer 2027 booking open — 10% discount on early inquiries"
     ],
     whoThisIsFor: [
       "Big-wall and alpine granite climbers",
@@ -1782,8 +1801,9 @@ window.KARAKORAM_PACKAGES = [
     priceLabel: "Price on Request",
     groupDiscount: true,
     url: "/treks/trango-towers-rock-climbing/",
-    image: "/images/gondogoro_la.png",
+    image: "/images/web old/Trango Towers Rock Climbing/Main-3.jpg",
     fallbackImage: "/images/gondogoro_la.png",
+    gallery: ["/images/web old/Trango Towers Rock Climbing/Main-3.jpg", "/images/web old/Trango Towers Rock Climbing/C50D_55305_H800.jpg", "/images/web old/Trango Towers Rock Climbing/C50D_55265_H800.jpg", "/images/web old/Trango Towers Rock Climbing/C50D_55127_H800.jpg", "/images/web old/Trango Towers Rock Climbing/C50D_55369_H800.jpg"],
     shortIntro: "A 35-day big-wall expedition (#WT-CODE 1489) to Great Trango Tower (6,286m) and Trango Nameless Tower (6,239m) above the Baltoro Glacier.",
     emotionalHook: "23 dedicated climbing days at Trango Tower Base Camp for the tallest vertical granite cliffs on Earth.",
     locationSummary: {
@@ -1823,7 +1843,7 @@ window.KARAKORAM_PACKAGES = [
       "35-day big-wall itinerary (#WT-CODE 1489) with 23 days at Trango Base Camp",
       "Climb Great Trango Tower (6,286m) or Trango Nameless Tower (6,239m)",
       "Approach via Skardu, Askole (3,048m), Jhola (3,170m), and Paiju (3,383m)",
-      "Summer 2026 booking open — 10% discount on early inquiries"
+      "Summer 2027 booking open — 10% discount on early inquiries"
     ],
     whoThisIsFor: [
       "Experienced big-wall and aid/free granite climbers",
