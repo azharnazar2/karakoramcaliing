@@ -509,28 +509,262 @@ document.addEventListener('DOMContentLoaded', () => {
       submitBtn.textContent = 'Sending Inquiry...';
       submitBtn.disabled = true;
 
-      setTimeout(() => {
-        showToast('Thanks — your inquiry has been received. Our team will contact you soon.', 'success');
-        
+      const recipientEmail = 'karakoramcallingtreks@gmail.com';
+      const subjectText = `New 2027 Inquiry: ${trip} — ${fullName}`;
+      const bodyText = `Name: ${fullName}\nWhatsApp: ${whatsapp}\nEmail: ${email}\nTrip: ${trip}\nPreferred Month: ${month}\nGroup Size: ${size}\nMessage: ${msg}`;
+
+      fetch(`https://formsubmit.co/ajax/${recipientEmail}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+          _subject: subjectText,
+          _replyto: email,
+          _template: 'table',
+          name: fullName,
+          whatsapp: whatsapp,
+          email: email,
+          trip: trip,
+          preferred_month: month,
+          group_size: size,
+          message: msg
+        })
+      })
+      .then((res) => {
+        if (!res.ok) throw new Error('FormSubmit request failed');
+        return res.json();
+      })
+      .then(() => {
+        showToast('Thanks — your inquiry has been sent to our Gmail team! Opening WhatsApp...', 'success');
         leadForm.reset();
+        setTimeout(() => {
+          const waText = encodeURIComponent(`Hi Karakoram Calling! I just submitted an inquiry.\n${bodyText}`);
+          window.open(`https://wa.me/923555294966?text=${waText}`, '_blank');
+        }, 1000);
+      })
+      .catch(() => {
+        showToast('Opening your email & WhatsApp to send the inquiry directly.', 'success');
+        window.location.href = `mailto:${recipientEmail}?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`;
+        setTimeout(() => {
+          const waText = encodeURIComponent(`Hi Karakoram Calling! I just submitted an inquiry.\n${bodyText}`);
+          window.open(`https://wa.me/923555294966?text=${waText}`, '_blank');
+        }, 800);
+      })
+      .finally(() => {
         submitBtn.textContent = originalText;
         submitBtn.disabled = false;
-
-        // Custom template message redirect
-        setTimeout(() => {
-          const waText = encodeURIComponent(`Hi Karakoram Calling! I just submitted an inquiry. My details:
-Name: ${fullName}
-Trip: ${trip}
-Preferred Month: ${month}
-Group Size: ${size}
-Message: ${msg}`);
-          const waUrl = `https://wa.me/923555294966?text=${waText}`;
-          window.open(waUrl, '_blank');
-        }, 1200);
-
-      }, 1500);
+      });
 
     });
+  }
+
+  // --- Lightweight Scroll-Reveal Fade-Up ---
+  const initScrollReveal = () => {
+    const targets = document.querySelectorAll('.expedition-card, .package-gallery-item, .package-intelligence-card, .brief-card, .team-hero-card');
+    if (!targets.length || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+
+    targets.forEach((el) => {
+      if (!el.classList.contains('is-revealed')) {
+        el.classList.add('reveal-fade');
+        observer.observe(el);
+      }
+    });
+  };
+  initScrollReveal();
+
+  const gridEl = document.getElementById('expeditionsGrid');
+  if (gridEl && 'MutationObserver' in window) {
+    new MutationObserver(() => initScrollReveal()).observe(gridEl, { childList: true });
+  }
+
+  // --- Lightweight Gallery Lightbox Popup ---
+  const galleryItems = Array.from(document.querySelectorAll('.package-gallery-item img'));
+  if (galleryItems.length) {
+    const lb = document.createElement('div');
+    lb.className = 'kc-lightbox';
+    lb.setAttribute('role', 'dialog');
+    lb.setAttribute('aria-modal', 'true');
+    lb.innerHTML = `
+      <button type="button" class="kc-lightbox__close" aria-label="Close">×</button>
+      <button type="button" class="kc-lightbox__nav kc-lightbox__prev" aria-label="Previous">‹</button>
+      <img class="kc-lightbox__img" src="" alt="">
+      <button type="button" class="kc-lightbox__nav kc-lightbox__next" aria-label="Next">›</button>
+      <div class="kc-lightbox__caption"></div>
+    `;
+    document.body.appendChild(lb);
+
+    const lbImg = lb.querySelector('.kc-lightbox__img');
+    const lbCap = lb.querySelector('.kc-lightbox__caption');
+    let currentIdx = 0;
+
+    const showSlide = (idx) => {
+      currentIdx = (idx + galleryItems.length) % galleryItems.length;
+      const target = galleryItems[currentIdx];
+      lbImg.src = target.src;
+      lbImg.alt = target.alt;
+      lbCap.textContent = `${currentIdx + 1} / ${galleryItems.length} — ${target.alt}`;
+    };
+
+    const closeLb = () => lb.classList.remove('is-open');
+
+    galleryItems.forEach((img, i) => {
+      img.parentElement.setAttribute('tabindex', '0');
+      img.parentElement.addEventListener('click', () => {
+        showSlide(i);
+        lb.classList.add('is-open');
+      });
+      img.parentElement.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          showSlide(i);
+          lb.classList.add('is-open');
+        }
+      });
+    });
+
+    lb.querySelector('.kc-lightbox__close').addEventListener('click', closeLb);
+    lb.querySelector('.kc-lightbox__prev').addEventListener('click', (e) => { e.stopPropagation(); showSlide(currentIdx - 1); });
+    lb.querySelector('.kc-lightbox__next').addEventListener('click', (e) => { e.stopPropagation(); showSlide(currentIdx + 1); });
+    lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+    document.addEventListener('keydown', (e) => {
+      if (!lb.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') showSlide(currentIdx - 1);
+      if (e.key === 'ArrowRight') showSlide(currentIdx + 1);
+    });
+  }
+
+  // --- 10-Second Follow & Newsletter Reminder Popup ---
+  const PROMO_STORAGE_KEY = 'kc_promo_seen_2027';
+  if (!localStorage.getItem(PROMO_STORAGE_KEY)) {
+    const promo = document.createElement('div');
+    promo.className = 'kc-promo-popup';
+    promo.setAttribute('role', 'dialog');
+    promo.setAttribute('aria-modal', 'true');
+    promo.setAttribute('aria-label', 'Follow Karakoram Calling & Subscribe for 2027 Offers');
+    promo.innerHTML = `
+      <div class="kc-promo-card">
+        <button type="button" class="kc-promo-close" aria-label="Close">×</button>
+        <span class="kc-promo-kicker">2027 Seasonal Offers</span>
+        <h3 class="kc-promo-title">Stay Connected with Karakoram Calling</h3>
+        <p class="kc-promo-desc">Follow our mountain dispatches on Instagram &amp; Facebook, or subscribe for 2027 early-bird discounts and fixed departure alerts.</p>
+        <div class="kc-promo-social">
+          <a href="https://www.instagram.com/karakoramcallingtreks/" target="_blank" rel="noopener" class="kc-social-btn kc-social-btn--ig">Follow on Instagram</a>
+          <a href="https://www.facebook.com/profile.php?id=100089057434149&mibextid=ZbWKwL" target="_blank" rel="noopener" class="kc-social-btn kc-social-btn--fb">Like on Facebook</a>
+        </div>
+        <div class="kc-promo-divider">Or Get Offers by Email</div>
+        <form class="kc-promo-form" id="kcPromoForm">
+          <input type="email" id="kcPromoEmail" required placeholder="Enter your email address">
+          <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+      </div>
+    `;
+    document.body.appendChild(promo);
+
+    const dismissPromo = () => {
+      promo.classList.remove('is-open');
+      localStorage.setItem(PROMO_STORAGE_KEY, '1');
+    };
+
+    setTimeout(() => {
+      promo.classList.add('is-open');
+    }, 10000);
+
+    promo.querySelector('.kc-promo-close').addEventListener('click', dismissPromo);
+    promo.addEventListener('click', (e) => { if (e.target === promo) dismissPromo(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && promo.classList.contains('is-open')) dismissPromo();
+    });
+
+    const promoForm = promo.querySelector('#kcPromoForm');
+    promoForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const subEmail = promo.querySelector('#kcPromoEmail').value.trim();
+      if (!subEmail) return;
+
+      const subBtn = promoForm.querySelector('button[type="submit"]');
+      subBtn.textContent = 'Subscribing...';
+      subBtn.disabled = true;
+
+      fetch('https://formsubmit.co/ajax/karakoramcallingtreks@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: 'new subscriber came',
+          _replyto: subEmail,
+          _template: 'table',
+          subscriber_email: subEmail,
+          source: '10-Second Newsletter & Seasonal Offers Popup'
+        })
+      })
+      .then((res) => {
+        if (!res.ok) throw new Error('Subscribe failed');
+        return res.json();
+      })
+      .then(() => {
+        showToast('Subscribed! Watch your inbox for 2027 seasonal offers.', 'success');
+        dismissPromo();
+      })
+      .catch(() => {
+        window.location.href = `mailto:karakoramcallingtreks@gmail.com?subject=${encodeURIComponent('new subscriber came')}&body=${encodeURIComponent(`New subscriber email: ${subEmail}`)}`;
+        dismissPromo();
+      });
+    });
+  }
+
+  // --- 2027 Expedition & Guest Highlights Rotating Slideshow ---
+  const highlightsGrid = document.getElementById('highlights2027Grid');
+  if (highlightsGrid) {
+    const HIGHLIGHTS_2027_SLIDES = [
+      '/images/update%20photos/WhatsApp%20Image%202026-12-31%20at%204.11.35%20PM.jpeg',
+      '/images/update%20photos/WhatsApp%20Image%202026-12-31%20at%204.11.35%20PM%20(1).jpeg',
+      '/images/update%20photos/WhatsApp%20Image%202026-12-31%20at%204.11.36%20PM.jpeg',
+      '/images/update%20photos/WhatsApp%20Image%202026-12-31%20at%204.11.38%20PM.jpeg',
+      '/images/update%20photos/WhatsApp%20Image%202026-12-31%20at%204.11.38%20PM%20(1).jpeg',
+      '/images/update%20photos/WhatsApp%20Image%202026-12-31%20at%204.11.38%20PM%20(2).jpeg',
+      '/images/update%20photos/WhatsApp%20Image%202026-12-31%20at%204.11.39%20PM.jpeg',
+      '/images/update%20photos/WhatsApp%20Image%202026-12-31%20at%204.11.39%20PM%20(1).jpeg',
+      '/images/update%20photos/WhatsApp%20Image%202026-12-31%20at%204.11.39%20PM%20(2).jpeg',
+      '/images/update%20photos/WhatsApp%20Image%202026-12-31%20at%204.11.40%20PM.jpeg',
+      '/images/update%20photos/WhatsApp%20Image%202026-12-31%20at%204.11.40%20PM%20(1).jpeg',
+      '/images/update%20photos/WhatsApp%20Image%202026-12-31%20at%204.11.40%20PM%20(2).jpeg',
+      '/images/update%20photos/WhatsApp%20Image%202026-12-31%20at%204.11.41%20PM.jpeg',
+      '/images/update%20photos/WhatsApp%20Image%202026-12-31%20at%204.11.41%20PM%20(1).jpeg',
+      '/images/update%20photos/WhatsApp%20Image%202026-12-31%20at%204.11.42%20PM.jpeg',
+      '/images/update%20photos/WhatsApp%20Image%202026-12-31%20at%204.11.42%20PM%20(1).jpeg',
+      '/images/update%20photos/WhatsApp%20Image%202026-12-31%20at%204.11.42%20PM%20(2).jpeg',
+      '/images/update%20photos/WhatsApp%20Image%202026-12-31%20at%204.11.43%20PM.jpeg'
+    ];
+
+    const cards = Array.from(highlightsGrid.querySelectorAll('.highlight-2027-card'));
+    let offset = 0;
+    setInterval(() => {
+      offset = (offset + 4) % HIGHLIGHTS_2027_SLIDES.length;
+      cards.forEach((card, idx) => {
+        const slideIndex = (offset + idx) % HIGHLIGHTS_2027_SLIDES.length;
+        const src = HIGHLIGHTS_2027_SLIDES[slideIndex];
+        card.classList.add('is-swapping');
+        setTimeout(() => {
+          const img = card.querySelector('img');
+          if (img) {
+            img.src = src;
+            img.alt = `Karakoram Calling Treks 2027 guest highlight ${slideIndex + 1} — Northern Pakistan adventure`;
+          }
+          card.classList.remove('is-swapping');
+        }, 280);
+      });
+    }, 4500);
   }
 
 });

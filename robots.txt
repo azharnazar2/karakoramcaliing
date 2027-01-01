@@ -1,0 +1,8 @@
+# Karakoram Calling Treks — Search Engine Indexing Rules
+User-agent: *
+Allow: /
+Disallow: /.agents/
+Disallow: /images/web%20old/New%20folder/
+
+# XML Sitemap (Pages + Image Indexing)
+Sitemap: https://www.karakoramcalling.com/sitemap.xml

@@ -1,0 +1,21 @@
+{
+  "name": "Karakoram Calling Treks",
+  "short_name": "Karakoram Calling",
+  "description": "Guided 2027 treks, cultural tours, rock climbing, and 8000m/7000m expeditions in Northern Pakistan.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf9f6",
+  "theme_color": "#0b1322",
+  "icons": [
+    {
+      "src": "/images/logo-mark.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
